@@ -1,0 +1,92 @@
+:root {
+  --ink: #243020;
+  --paper: #f6efdc;
+  --card: #fffaf0;
+  --leaf: #4e7d3a;
+  --leaf-dark: #35582a;
+  --soil: #7a4a2b;
+  --gold: #c98a1b;
+  --sky: #dceecf;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: linear-gradient(180deg, #e9f3d8 0%, #f6efdc 55%, #efe3c2 100%);
+  color: var(--ink);
+}
+#topbar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  padding: 10px 18px 6px;
+}
+#brand h1 { margin: 0; font-size: 28px; letter-spacing: .5px; color: var(--leaf-dark); }
+#tagline { margin: 2px 0 0; font-style: italic; font-size: 13px; }
+#calendar {
+  flex: 1 1 420px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+}
+.seasonCell {
+  background: var(--card); border: 2px solid #d8c99a; border-radius: 10px;
+  padding: 5px 8px; font-size: 12px; text-align: center;
+}
+.seasonCell.active { border-color: var(--leaf); background: #eef7df; box-shadow: 0 0 0 2px #bcd79a inset; }
+.seasonCell .sname { font-weight: bold; font-size: 13px; }
+.seasonCell .sdays { display: block; margin-top: 2px; letter-spacing: 1px; }
+.seasonCell .sdays b { color: var(--gold); }
+#statusbar { display: flex; gap: 8px; flex-wrap: wrap; }
+#statusbar span {
+  background: var(--leaf-dark); color: #f3f8e8; border-radius: 999px;
+  padding: 5px 12px; font-size: 13px; font-weight: bold;
+}
+#layout { display: flex; gap: 14px; padding: 8px 18px 18px; align-items: flex-start; }
+#gardenWrap { position: relative; flex: 0 0 auto; }
+#garden {
+  display: block; border: 4px solid var(--soil); border-radius: 14px;
+  background: #8fbf6a; box-shadow: 0 10px 24px rgba(36,48,32,.25);
+  cursor: pointer;
+}
+#toast {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: rgba(36,48,32,.92); color: #f6efdc; padding: 8px 16px;
+  border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .25s;
+  pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#endScreen {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  background: rgba(246,239,220,.94); border-radius: 14px; text-align: center; padding: 24px;
+}
+#endScreen[hidden] { display: none; }
+#endScreen h2 { margin: 0; font-size: 30px; color: var(--leaf-dark); }
+#panel { flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px; min-width: 280px; }
+.card {
+  background: var(--card); border: 2px solid #d8c99a; border-radius: 12px; padding: 10px 12px;
+}
+.card h2 { margin: 0 0 8px; font-size: 15px; color: var(--leaf-dark); text-transform: uppercase; letter-spacing: 1px; }
+#toolRow { display: flex; gap: 6px; flex-wrap: wrap; }
+.toolBtn, .seedBtn {
+  font: inherit; font-size: 13px; border: 2px solid #c9b77e; background: #fff;
+  border-radius: 10px; padding: 6px 9px; cursor: pointer;
+}
+.toolBtn.active, .seedBtn.active { border-color: var(--leaf); background: #e6f2d2; font-weight: bold; }
+#toolHint { margin: 6px 0 0; font-size: 12px; font-style: italic; }
+.seedRow, .harvestRow {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 4px 0; border-bottom: 1px dashed #e0d2a8; font-size: 14px;
+}
+.seedRow:last-child, .harvestRow:last-child { border-bottom: none; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.25); }
+.buyBtn, #sellBtn, #endDayBtn, #restartBtn {
+  font: inherit; font-size: 13px; font-weight: bold; cursor: pointer;
+  background: var(--leaf); color: #fff; border: none; border-radius: 9px; padding: 6px 12px;
+}
+.buyBtn { padding: 3px 9px; font-size: 12px; }
+.buyBtn:disabled, #sellBtn:disabled { background: #b9b39d; cursor: default; }
+#sellBtn, #endDayBtn { width: 100%; margin-top: 8px; padding: 8px 12px; }
+#endDayBtn { background: var(--soil); }
+#goalBar { height: 12px; background: #e7dcbc; border-radius: 999px; overflow: hidden; }
+#goalFill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--leaf), var(--gold)); transition: width .3s; }
+#goalText { margin: 0 0 6px; font-size: 13px; }
+#logList { margin: 0; padding-left: 16px; font-size: 12.5px; max-height: 110px; overflow: hidden; }
+#logList li { margin: 2px 0; }
+#helpCard p { margin: 0; font-size: 12.5px; line-height: 1.45; }

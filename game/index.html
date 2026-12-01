@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick Rows — a pocket gardening game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <h1>Emberwick Rows</h1>
+    <p id="tagline">Tend twelve beds through four seasons. Water well, plant wisely.</p>
+  </div>
+  <div id="calendar" aria-label="Season calendar"></div>
+  <div id="statusbar">
+    <span id="dayLabel"></span>
+    <span id="weatherLabel"></span>
+    <span id="coinLabel"></span>
+    <span id="energyLabel"></span>
+  </div>
+</header>
+<main id="layout">
+  <section id="gardenWrap">
+    <canvas id="garden" width="780" height="560"></canvas>
+    <div id="toast" role="status"></div>
+    <div id="endScreen" hidden>
+      <h2 id="endTitle">Season's end</h2>
+      <p id="endText"></p>
+      <button id="restartBtn" type="button">Plant a new year</button>
+    </div>
+  </section>
+  <aside id="panel">
+    <section class="card" id="toolCard">
+      <h2>In hand</h2>
+      <div id="toolRow"></div>
+      <p id="toolHint"></p>
+    </section>
+    <section class="card" id="seedCard">
+      <h2>Seed pouch</h2>
+      <div id="seedList"></div>
+    </section>
+    <section class="card" id="harvestCard">
+      <h2>Harvest basket</h2>
+      <div id="harvestList"></div>
+      <button id="sellBtn" type="button">Sell the basket</button>
+    </section>
+    <section class="card" id="goalCard">
+      <h2>Year goal</h2>
+      <p id="goalText"></p>
+      <div id="goalBar"><div id="goalFill"></div></div>
+      <button id="endDayBtn" type="button">End day &amp; sleep</button>
+    </section>
+    <section class="card" id="logCard">
+      <h2>Garden log</h2>
+      <ul id="logList"></ul>
+    </section>
+    <section class="card" id="helpCard">
+      <h2>How to tend</h2>
+      <p>Walk with <b>W A S D</b> or arrow keys. Click a bed, or stand beside it and press <b>E</b>, to use the tool in hand. Keys <b>1–4</b> pick seeds, <b>Q</b> picks the watering can, <b>H</b> picks the harvest glove. Press <b>Space</b> to end the day. Crops only grow in damp soil, and each season favours different crops.</p>
+    </section>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
